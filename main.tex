@@ -142,7 +142,7 @@ No reviewed work applies this recipe to music with a small open subset and one G
 
 \chapter{Introduction}
 \label{ch:intro}
-Self-supervised learning (SSL) allows a model to learn useful representations from unlabeled data. The model solves a task built from the data itself, such as predicting masked parts of the input~\cite{ref:He:2022mae,ref:Baevski:2022data2vec}. The cost of expensive manual labels is thus eliminated. In audio, SSL has given rise to foundation models such as M2D~\cite{ref:Niizumi:2023m2d,ref:Niizumi:2024m2dx}. AudioSet (a large general-audio dataset~\cite{ref:Gemmeke:2017audioset}) is used to pre-train M2D once. It is then reused for many downstream tasks in environmental sound, speech and music. Often the encoder remains frozen and only a small classifier is trained on top~\cite{ref:Turian:2022hear}. It is cheaper and more practical to reuse one pre-trained encoder than to train a separate model for each task. Individual models are usually limited by scarce labeled data and high training costs.
+Self-supervised learning (SSL) allows a model to learn useful representations from unlabeled data. The model solves a task built from the data itself, such as predicting masked parts of the input~\cite{ref:He:2022mae,ref:Baevski:2022data2vec}. The cost of expensive manual labels is thus eliminated. In audio, SSL has given us foundation models such as M2D~\cite{ref:Niizumi:2023m2d,ref:Niizumi:2024m2dx}. AudioSet (a large general-audio dataset~\cite{ref:Gemmeke:2017audioset}) is used to pre-train M2D once. It is then reused for many downstream tasks in environmental sound, speech and music. Often the encoder remains frozen and only a small classifier is trained on top~\cite{ref:Turian:2022hear}. It is cheaper and more practical to reuse one pre-trained encoder than to train a separate model for each task. Individual models are usually limited by scarce labeled data and high training costs.
 
 Music-specific foundation models perform strongly on music tasks. Examples are MERT~\cite{ref:Li:2024mert}, MusicFM~\cite{ref:Won:2024musicfm}, MuQ~\cite{ref:Zhu:2025muq} and PupuM2D~\cite{ref:Gu:2026pupum2d}. However, they are pre-trained from scratch on large music collections. The public MERT-v1-95M model, for example, uses about 20,000 hours of music~\cite{ref:MERTCard}. The largest models use 100,000 to 160,000 hours, mostly of private in-house music~\cite{ref:Li:2024mert,ref:Won:2024musicfm,ref:Gu:2026pupum2d}. They also need multi-GPU budgets that few research groups have. General-audio models trained by masked latent prediction are already close to these music models, according to the recent comparisons. They even perform better~\cite{ref:Quelennec:2025matpacpp,ref:Gu:2026pupum2d} on some tasks.
 
@@ -171,7 +171,7 @@ This report is intended for the following groups of readers:
   \item Developers and companies in music technology. Examples are streaming, recommendation and tagging services, startups and independent developers. They need good music embeddings. However, they cannot afford to pre-train a music foundation model from scratch.
   \item Music archives, libraries and broadcasters. They need a cheaper way to organize and catalog massive audio collections.
   \item Universities, research groups and other educational institutions with limited computing power. A single-GPU recipe on open data gives them a realistic starting point.
-  \item Students and teachers. Future FYP groups can continue this work if they wish. Teachers can also use it as a reproducible example of modern self-supervised audio learning.
+  \item Students and teachers. Future FYP groups can continue this work if they want to. Teachers can also use it as a reproducible example of modern self-supervised audio learning.
   \item Visitors to the demonstration dashboard, including non-specialists. They can view the results and try the music tasks without reading the technical chapters.
 \end{itemize}
 The technical chapters assume that the reader knows the basics of deep learning, including transformers, self-supervised learning and linear probing. Prior knowledge of M2D, MERT or FMA is not needed, as the report introduces and briefly elaborates on these topics where they first appear.
@@ -300,10 +300,10 @@ The project scope does not include:
   \item Fine-tuning any model or reference checkpoint, as all evaluations use frozen features.
   \item Adapters, low-rank adaptation, predictors with multiple hypotheses and classification heads; these are left for future work.
   \item Redistributing FMA audio or derived spectrograms.
-  \item A production or commercial user-facing application; the dashboard is for local demonstration only.
+  \item A production and/or commercial user-facing application; the dashboard is for local demonstration only.
   \item Any task beyond the five evaluation tasks, for instance key detection, beat tracking or emotion recognition.
 \end{itemize}
-Throughout the implementation and evaluation, the scope is used as a guidebook, so that the work stays centered around the research questions, the available computational resources and the defined deliverables.
+Throughout the implementation and evaluation, the scope is used as a guidebook, so that the work stays centered around the research questions, the acquirable computational resources and the defined deliverables.
 
 \section{Sustainable Development Goals}
 \label{sec:vision-sdg}
@@ -352,7 +352,7 @@ Although this is a research project, its result has practical value. Music platf
 
 \section{Stakeholders Description/ User Characteristics}
 \label{sec:vision-stakeholders}
-The entire system is a research pipeline with a demonstration dashboard. The direct users include the people who run, evaluate and build on it, while the indirect beneficiaries are the researchers and developers who can reuse the recipe and the findings.
+The entire system is basically a research pipeline with a demonstration dashboard. The direct users include the people who run, evaluate and build on it, while the indirect beneficiaries are the researchers and developers who can reuse the recipe and the findings.
 \subsection{Stakeholders Summary}
 Stakeholders include the project team, the two students who carry out the project, build the pipeline, run training and evaluation, develop the dashboard and write the report. They also include the supervisor, the faculty member who supervises the project, guides the research design and checks its scientific soundness, while the FYP evaluation panel, the faculty members who assess the project, judge the rigor, reproducibility and clarity of the work. Beyond the project itself, audio and MIR researchers, who study audio and music representations, may reuse the code, checkpoints and findings, or compare their own models against them. Researchers in other data-scarce audio domains, such as bioacoustics, medical audio and low-resource speech, may apply the recipe to adapt a general-audio model to their own small datasets, and music-application developers, the companies, startups and independent developers who build music services, may adopt it to adapt general-audio models to their own catalogues. Dashboard visitors, the evaluators, students and non-specialists who use the dashboard, explore the results and try the four music tasks. Finally, the dataset and model providers, namely the FMA artists and maintainers, the FSD50K maintainers, and the authors of M2D and MERT, supply the data and models, and their licenses must be respected.
 
@@ -391,7 +391,7 @@ This chapter reviews the work on which the project builds. It covers general-pur
 \textbf{Masked latent prediction}: Predicting the latent representations of masked input patches instead of their raw values.\\
 \textbf{Masking ratio}: The fraction of input patches hidden from the online network.\\
 \textbf{Online and target networks}: The network being trained and its slowly updated copy, whose outputs are the prediction targets.\\
-\textbf{Offline network}: In M2D-X, another network that sees the clean input and provides an extra training signal.
+\textbf{Offline network}: In M2D-X, another network that sees the clean input and gives us an extra training signal.
 
 \section{Detailed Literature Review}
 \label{sec:lr-detailed}
